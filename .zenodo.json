@@ -1,0 +1,56 @@
+{
+  "title": "Which f-divergences do Chernoff least-favourable pairs minimise? An exact characterisation (MathOverflow 507496)",
+  "upload_type": "software",
+  "version": "0.1.0",
+  "creators": [
+    {
+      "name": "Kao, Ming-Chih",
+      "affiliation": "Stanford University"
+    }
+  ],
+  "description": "PRELIMINARY (paper proof; one independent referee, Fable, found it CORRECT; Astra and Gemini reviews pending; the Jensen-Shannon counterexample is certified by interval arithmetic; no Lean formalisation). Setting: two disjoint, convex, weakly compact classes of probability measures with all likelihood ratios L = g1/g0 in a fixed [a,b] in (0,inf). A Chernoff pair maximises every Chernoff affinity D_u = int L^u g0, u in (0,1); a convex f with f(1) = 0 is called inherited if in every such configuration every Chernoff pair minimises the f-divergence D_f = int f(L) g0. Theorem: f is inherited if and only if f(x) = beta(x-1) + int_[0,1] phi_u(x) rho(du) for some real beta and finite positive Borel measure rho on [0,1], where phi_u(x) = (ux + 1 - u - x^u)/(u(1-u)), phi_0(x) = x - 1 - log x, phi_1(x) = x log x - x + 1; equivalently f is C^2 and x^2 f''(x) = int_[0,1] x^u rho(du). Inherited: KL in both directions, squared Hellinger, every alpha-divergence of order in [0,1], and their positive mixtures (and Renyi divergences of order in (0,1), trivially). Not inherited: Pearson and Neyman chi-square, total variation and every hinge (x-c)_+, Jensen-Shannon (explicit 6-point counterexample, certified by exact rationals and mpmath interval arithmetic), triangular discrimination; a necessary condition is that t -> f'(e^t) be concave. Credits: MathOverflow 507496 was answered NO by Gokhan Gul, arXiv:2606.10977 (June 2026), with a 3-point hinge counterexample; the 'if' half is folklore (alpha-divergence identity; Gul arXiv:2602.08174 Property 7; KL as a limit); the method of the 'only if' half follows A. Muller, Adv. Appl. Probab. 29 (1997) 414-428, Theorems 3.7 and 5.5, the latter originally due to Reuter and Riedrich (1981). The 'only if' half, the exact characterisation and the explicit list of non-inherited divergences are new as far as we have searched; Torgersen (1991), Liese-Miescke (2008) and Reuter-Riedrich (1981) have not yet been read, so the novelty claim is provisional. The text and code were written by Claude Code agents directed by the author, who is responsible for the work.",
+  "license": "Apache-2.0",
+  "keywords": [
+    "f-divergence",
+    "Chernoff affinity",
+    "Hellinger transform",
+    "alpha-divergence",
+    "Kullback-Leibler",
+    "robust hypothesis testing",
+    "least favourable distributions",
+    "stochastic orders",
+    "MathOverflow"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathoverflow.net/questions/507496",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:2606.10977",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2602.08174",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.2307/1428010",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/TIT.2006.881731",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/TIT.2014.2320500",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}
