@@ -4,7 +4,7 @@ title: "Which f-divergences do Chernoff least-favourable pairs minimise? An exac
 authors:
   - family-names: Kao
     given-names: Ming-Chih
-    affiliation: Stanford University
+    orcid: "https://orcid.org/0000-0001-7274-9430"
 type: software
 abstract: >-
   Preliminary (paper proof; reviewed by three AI models, not by human referees: one CORRECT, two CORRECT WITH

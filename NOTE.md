@@ -3,7 +3,7 @@
 **An exact characterisation of the f-divergences that every Chernoff pair minimises in every configuration, the
 question behind MathOverflow 507496.**
 
-Ming-Chih Kao (Stanford University). Version 0.2.0, 28 November 2026. **Preliminary** (see §7).
+Ming-Chih Kao. Version 0.2.0, 28 November 2026. **Preliminary** (see §7).
 
 ## 0. Credits first
 

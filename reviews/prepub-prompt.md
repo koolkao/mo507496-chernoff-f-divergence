@@ -21,7 +21,7 @@ Be specific and skeptical, and cite file and line where relevant. Skip generic a
 
 **An exact characterisation, answering the question left open after MathOverflow 507496.**
 
-Ming-Chih Kao (Stanford University). Version 0.1.0, 28 November 2026. **Preliminary** (see §7).
+Ming-Chih Kao. Version 0.1.0, 28 November 2026. **Preliminary** (see §7).
 
 ## 0. Credits first
 
@@ -369,7 +369,7 @@ Outputs were produced with Python 3.13, mpmath 1.3.0, numpy 2.4.6 and scipy 1.18
 
 ## How to cite
 
-See [`CITATION.cff`](CITATION.cff). Ming-Chih Kao (Stanford University), *Which f-divergences do Chernoff
+See [`CITATION.cff`](CITATION.cff). Ming-Chih Kao, *Which f-divergences do Chernoff
 least-favourable pairs minimise? An exact characterisation (MathOverflow 507496)*, version 0.1.0, 2026.
 
 The text and code were written by Claude Code agents directed by the author, who is responsible for the work.
@@ -385,7 +385,7 @@ title: "Which f-divergences do Chernoff least-favourable pairs minimise? An exac
 authors:
   - family-names: Kao
     given-names: Ming-Chih
-    affiliation: Stanford University
+    orcid: "https://orcid.org/0000-0001-7274-9430"
 type: software
 abstract: >-
   Preliminary (paper proof; one independent referee CORRECT; further reviews pending; no Lean). For two disjoint
@@ -464,7 +464,7 @@ references:
   "creators": [
     {
       "name": "Kao, Ming-Chih",
-      "affiliation": "Stanford University"
+      "orcid": "0000-0001-7274-9430"
     }
   ],
   "description": "PRELIMINARY (paper proof; one independent referee, Fable, found it CORRECT; Astra and Gemini reviews pending; the Jensen-Shannon counterexample is certified by interval arithmetic; no Lean formalisation). Setting: two disjoint, convex, weakly compact classes of probability measures with all likelihood ratios L = g1/g0 in a fixed [a,b] in (0,inf). A Chernoff pair maximises every Chernoff affinity D_u = int L^u g0, u in (0,1); a convex f with f(1) = 0 is called inherited if in every such configuration every Chernoff pair minimises the f-divergence D_f = int f(L) g0. Theorem: f is inherited if and only if f(x) = beta(x-1) + int_[0,1] phi_u(x) rho(du) for some real beta and finite positive Borel measure rho on [0,1], where phi_u(x) = (ux + 1 - u - x^u)/(u(1-u)), phi_0(x) = x - 1 - log x, phi_1(x) = x log x - x + 1; equivalently f is C^2 and x^2 f''(x) = int_[0,1] x^u rho(du). Inherited: KL in both directions, squared Hellinger, every alpha-divergence of order in [0,1], and their positive mixtures (and Renyi divergences of order in (0,1), trivially). Not inherited: Pearson and Neyman chi-square, total variation and every hinge (x-c)_+, Jensen-Shannon (explicit 6-point counterexample, certified by exact rationals and mpmath interval arithmetic), triangular discrimination; a necessary condition is that t -> f'(e^t) be concave. Credits: MathOverflow 507496 was answered NO by Gokhan Gul, arXiv:2606.10977 (June 2026), with a 3-point hinge counterexample; the 'if' half is folklore (alpha-divergence identity; Gul arXiv:2602.08174 Property 7; KL as a limit); the method of the 'only if' half follows A. Muller, Adv. Appl. Probab. 29 (1997) 414-428, Theorems 3.7 and 5.5, the latter originally due to Reuter and Riedrich (1981). The 'only if' half, the exact characterisation and the explicit list of non-inherited divergences are new as far as we have searched; Torgersen (1991), Liese-Miescke (2008) and Reuter-Riedrich (1981) have not yet been read, so the novelty claim is provisional. The text and code were written by Claude Code agents directed by the author, who is responsible for the work.",

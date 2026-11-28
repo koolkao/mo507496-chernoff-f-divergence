@@ -91,7 +91,7 @@ Outputs were produced with Python 3.13, mpmath 1.3.0, numpy 2.4.6 and scipy 1.18
 
 ## How to cite
 
-See [`CITATION.cff`](CITATION.cff). Ming-Chih Kao (Stanford University), *Which f-divergences do Chernoff
+See [`CITATION.cff`](CITATION.cff). Ming-Chih Kao, *Which f-divergences do Chernoff
 least-favourable pairs minimise? An exact characterisation (MathOverflow 507496)*, version 0.2.0, 2026.
 
 The text and code were written by Claude Code agents directed by the author, who is responsible for the work.
