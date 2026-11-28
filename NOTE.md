@@ -1,8 +1,9 @@
 # Which f-divergences do Chernoff least-favourable pairs minimise?
 
-**An exact characterisation, answering the question left open after MathOverflow 507496.**
+**An exact characterisation of the f-divergences that every Chernoff pair minimises in every configuration, the
+question behind MathOverflow 507496.**
 
-Ming-Chih Kao (Stanford University). Version 0.1.0, 28 November 2026. **Preliminary** (see §7).
+Ming-Chih Kao (Stanford University). Version 0.2.0, 28 November 2026. **Preliminary** (see §7).
 
 ## 0. Credits first
 
@@ -13,8 +14,10 @@ Ming-Chih Kao (Stanford University). Version 0.1.0, 28 November 2026. **Prelimin
   in Robust Testing", [arXiv:2606.10977](https://arxiv.org/abs/2606.10977) (9 June 2026). He gives a 3-point
   counterexample, with convex compact uncertainty classes and bounded likelihood ratios, in which a pair that
   maximises every Chernoff affinity fails to minimise the hinge divergence f(x) = (x − 1.43448)₊. He proves that
-  no counterexample exists on 2 points and leaves the characterisation open (his §VII.B, posed in terms of the
-  set of likelihood ratios). Our notation follows his.
+  no counterexample exists on 2 points. His open problem (§VII.B) asks which *configurations* (sets of likelihood
+  ratios) make Chernoff pairs minimise *all* f-divergences. We answer the dual question: which *f* are minimised
+  by Chernoff pairs in *every* configuration. His configuration-level question remains open. Our notation follows
+  his.
 - **The "if" half below is folklore.** For u ∈ (0,1), D_{φ_u} = (1 − D_u)/(u(1 − u)) is the standard
   α-divergence/Hellinger-integral identity (Gül states it as Property 7 of
   [arXiv:2602.08174](https://arxiv.org/abs/2602.08174); see also Liese–Vajda 2006 and van Erven–Harremoës 2014),
@@ -27,17 +30,22 @@ Ming-Chih Kao (Stanford University). Version 0.1.0, 28 November 2026. **Prelimin
   order is the set of functions with a completely monotone derivative. That characterisation is originally due
   to H. Reuter and T. Riedrich, "On maximal sets of functions compatible with a partial ordering for
   distribution functions", Math. Operationsforsch. Statist. Ser. Optim. 12 (1981) 597–605 (we have not read it;
-  we cite it through Müller), and appears also in Shaked–Shanthikumar, *Stochastic Orders and their
-  Applications*, Thms 3.B.1, 3.B.2 and 3.B.4. Our Steps 2–3 are a finite-dimensional, derivative-level version of
-  Müller's argument and are not offered as a new technique.
+  we cite it through Müller), and appears also, as Müller notes, in Shaked–Shanthikumar, *Stochastic
+  Orders and their Applications* (1994), Thms 3.B.1, 3.B.2 and 3.B.4. Our Steps 2–3 are a finite-dimensional, derivative-level version of
+  Müller's argument and are not offered as a new technique. Indeed, for the *global* order (E X^u ≥ E Y^u for all
+  u ∈ (0,1), X, Y > 0 with mean 1), the maximal generator would follow fairly directly from Müller's Theorem 3.7.
+  What the global order does not give is Step 1: because t ↦ D_u(P, Q_t) is concave, dominance at the endpoints of
+  a segment does not make an endpoint a Chernoff pair on the segment, so the argument has to work at the level of
+  derivatives.
 
-**What we believe is new** (as far as we have searched, §7): the "only if" half, hence the exact
-characterisation of the inherited f; the explicit list of named divergences that are not inherited (Pearson χ²,
+**What we believe is new** (as far as we have searched, §7): the "only if" half, in particular the
+first-order realisation (Step 1), hence the exact characterisation of the inherited f; the explicit list of named divergences that are not inherited (Pearson χ²,
 Neyman χ², Jensen–Shannon, triangular discrimination); and the necessary condition that t ↦ f′(eᵗ) be concave.
 
 ## 1. Setting
 
-μ is a σ-finite measure. For a pair (G₀, G₁) of probability measures with densities g₀, g₁ w.r.t. μ and
+Each configuration lives on its own measurable space (Ω, 𝒜); the space is part of the configuration and varies
+with it. For a pair (G₀, G₁) of probability measures on (Ω, 𝒜) with densities g₀, g₁ w.r.t. a σ-finite μ and
 likelihood ratio L = g₁/g₀, the **Chernoff affinities** are
 
   D_u(G₀,G₁) = ∫ g₁^u g₀^{1−u} dμ = ∫ L^u g₀ dμ,  u ∈ (0,1),
@@ -45,8 +53,11 @@ likelihood ratio L = g₁/g₀, the **Chernoff affinities** are
 and for convex f : (0,∞) → ℝ with f(1) = 0 the **f-divergence** is D_f(G₀,G₁) = ∫ f(L) g₀ dμ.
 
 An **admissible configuration** is a pair of disjoint, convex, weakly compact sets 𝒢₀, 𝒢₁ of probability
-measures such that every likelihood ratio L = g₁/g₀ with (G₀,G₁) ∈ 𝒢₀ × 𝒢₁ takes values in one fixed interval
-[a,b] ⊂ (0,∞). (All integrals above are then finite.) A **Chernoff pair** is a pair (Ĝ₀,Ĝ₁) ∈ 𝒢₀ × 𝒢₁ with
+measures on (Ω, 𝒜) such that, for one fixed interval [a,b] ⊂ (0,∞), a g₀ ≤ g₁ ≤ b g₀ μ-a.e. for every
+(G₀,G₁) ∈ 𝒢₀ × 𝒢₁; that is, G₁ and G₀ are equivalent and a ≤ dG₁/dG₀ ≤ b G₀-a.s. (This common-support condition
+matters: without it a singular part of G₁ is invisible to D_f as written.) All integrals above are then finite.
+"Weakly compact" follows Gül; the topology plays no role in the proofs, since the "if" half uses none and every
+configuration built in the "only if" half lives on a finite set, where all the usual topologies coincide. A **Chernoff pair** is a pair (Ĝ₀,Ĝ₁) ∈ 𝒢₀ × 𝒢₁ with
 D_u(Ĝ₀,Ĝ₁) ≥ D_u(G₀,G₁) for every u ∈ (0,1) and every (G₀,G₁) ∈ 𝒢₀ × 𝒢₁.
 
 **Definition.** A convex f with f(1) = 0 is **inherited** if, in every admissible configuration, every Chernoff
@@ -65,8 +76,9 @@ MathOverflow 507496 asks, in effect, whether every convex f is inherited. Gül s
 - Using ∫ L g₀ dμ = 1: D_{φ_u} = (1 − D_u)/(u(1 − u)) for u ∈ (0,1), D_{φ₁}(G₀,G₁) = KL(G₁‖G₀) and
   D_{φ₀}(G₀,G₁) = KL(G₀‖G₁).
 
-φ_u is the α-divergence (Cressie–Read power divergence) generator of order α = u, and φ_{1/2}(x) = 2(√x − 1)² is
-twice the squared-Hellinger generator.
+φ_u is the α-divergence generator of order α = u in the convention of Liese–Vajda (2006) (Cressie–Read 1984
+parametrise the same family by λ = u − 1), and φ_{1/2}(x) = 2(√x − 1)², so D_{φ_{1/2}} = 2∫(√g₁ − √g₀)² dμ, which is
+4H² for H² = ½∫(√g₁ − √g₀)² dμ.
 
 ## 2. The theorem
 
@@ -83,7 +95,7 @@ t = log x this says that e^{2t} f″(eᵗ) is the two-sided Laplace transform of
 
 1. ρ is unique (uniqueness of the two-sided Laplace transform), and f is real-analytic on (0,∞), because
    t ↦ ∫ e^{ut} ρ(du) extends to an entire function.
-2. With M(t) = e^{2t} f″(eᵗ) = ∫ e^{ut} ρ(du): M is log-convex (Hölder), non-decreasing (u ≥ 0), and e^{−t}M(t)
+2. With M(t) = e^{2t} f″(eᵗ) = ∫ e^{ut} ρ(du): M is log-convex when ρ ≠ 0 (Hölder), non-decreasing (u ≥ 0), and e^{−t}M(t)
    is non-increasing (u ≤ 1).
 3. **Necessary condition:** if f is inherited then t ↦ f′(eᵗ) is concave, since f′(eᵗ) = β + ∫ ψ_u(eᵗ) ρ(du)
    and each t ↦ ψ_u(eᵗ) is concave (see also §5, after Step 1).
@@ -183,7 +195,8 @@ F_n ↑ D containing x₁, x₂. Then
 so both are bounded. Pass to a subsequence with ρ_{F_n} → ρ weakly on the compact [0,1] and γ_{F_n} → γ. Since
 u ↦ ψ_u(x) is continuous, f′(x) = H(x) := γ + ∫ ψ_u(x) ρ(du) for every x ∈ D. H is continuous on (0,∞). The
 right derivative f′₊ is non-decreasing and right-continuous and equals H on the dense set D; approximating any x
-from the right within D gives f′₊ = H everywhere. So f ∈ C¹ with f′ = H, and since f(1) = 0 and φ_u = ∫₁ˣ ψ_u,
+from the right within D gives f′₊ = H everywhere. For convex f, f′₋(x) = lim_{y↑x} f′₊(y) = lim_{y↑x} H(y) = H(x),
+so f′₋ = f′₊ = H: f ∈ C¹ with f′ = H, and since f(1) = 0 and φ_u = ∫₁ˣ ψ_u,
 Fubini gives
 
   f(x) = ∫₁ˣ H = γ(x − 1) + ∫_{[0,1]} φ_u(x) ρ(du). ∎
@@ -198,27 +211,33 @@ By Step 1, any ν ∈ N with Σ cᵢ f′(xᵢ) < 0 yields an explicit admissibl
 Realised on 5 points.
 
 **Jensen–Shannon** (f′(x) = ½ log(2x/(1 + x))). Here t ↦ f′(eᵗ) is concave, so the 3-point measure above does
-not work. A linear program (`code/lp2.py`) finds
+not work. We use
 
-  ν = −0.1042 δ_{e^{−8}} + 0.2924 δ_{e^{−5}} − 0.3958 δ_{e} + 0.2076 δ_{e^{8}}
+  ν = −0.1042 δ_{e^{−8}} + 0.2924 δ_{e^{−5}} − 0.3958 δ_{e} + 0.2076 δ_{e^{8}}.
 
-(coefficients rounded from the LP optimum to four decimals). `code/js_certificate_507496.py` certifies:
+The support {e^{−8}, e^{−5}, e, e^{8}} was found by a linear program (`code/lp2.py`). The LP optimum itself,
+about (−0.1056, 0.2954, −0.3944, 0.2046), only satisfies F ≤ 0 on its grid (F is slightly positive between grid
+points), so the four-decimal coefficients above were chosen by hand near it to give a strict margin; the
+derivation of the exact values was not recorded. The certificate does not depend on how ν was found.
+`code/js_certificate_507496.py` certifies, using only exact rationals and outward-rounded interval arithmetic:
 
 - (a) Σ cᵢ = 0 exactly (rational arithmetic);
-- (b) F(s) := Σ cᵢ xᵢ^s < 0 for all s ∈ [−1, 0) (s = u − 1): on [−1, −0.02] by mpmath interval arithmetic on
-  4000 boxes (the largest box upper bound is −0.0010356…); on [−0.02, 0) by Taylor's theorem, since F(0) = 0,
-  F′(0) = Σ cᵢ tᵢ = 3183/5000 > 0 and |F″| ≤ 31.91 there, so F(s) ≤ s(F′(0) − |s| · 31.91/2) < 0;
-- (c) Σ cᵢ f′(xᵢ) = −0.25320… < 0.
+- (b) F(s) := Σ cᵢ xᵢ^s < 0 for all s ∈ [−1, 0) (s = u − 1): on [−1, −1/64] by interval arithmetic on 4000 boxes
+  with exact rational endpoints (the largest box upper bound is −0.00103); on [−1/40, 0) by Taylor's theorem,
+  since F(0) = 0, F′(0) = Σ cᵢ tᵢ = 3183/5000 > 0 and an interval bound |F″| ≤ B := Σ|cᵢ| tᵢ² e^{|tᵢ|/40} ≤ 33.07
+  there, so F(s) ≤ s(F′(0) − |s| B/2) ≤ s(F′(0) − B/80) < 0. The two ranges overlap;
+- (c) Σ cᵢ f′(xᵢ) ∈ −0.2532046365 ± 10⁻¹⁰, so < 0. (By hand: since Σ cᵢ = 0, 2Σ cᵢ f′(xᵢ) = −Σ cᵢ log(1 + e^{−tᵢ}),
+  and splitting log(1 + e^{−t}) = (−t)₊ + log(1 + e^{−|t|}) gives 2Σ cᵢ f′(xᵢ) < −0.6284 + 0.5 < 0.)
 
-So Jensen–Shannon is not inherited, with an explicit 6-point configuration. The grid maximum of F on [−1, −0.02]
-is about −0.002 (at s ≈ −0.18): the margin is thin, which is why the sign is certified by interval arithmetic
-rather than read off a grid.
+So Jensen–Shannon is not inherited, with an explicit 6-point configuration. The maximum of F on [−1, −1/64] is
+about −0.002 (near s ≈ −0.18; F(−0.18) ≈ −0.00204): the margin is thin, which is why the sign is certified by
+interval arithmetic rather than read off a grid.
 
 ## 7. Status and scope
 
-- **Preliminary.** This is a paper proof. It has been checked by one independent referee (Fable), who found it
-  CORRECT and suggested cosmetic fixes, which are applied. Reviews by Astra and Gemini are pending. There is no
-  Lean formalisation.
+- **Preliminary.** This is a paper proof. It has been reviewed by three AI models, not by human referees: Claude
+  Fable (verdict CORRECT, cosmetic fixes), and, for this version, Astra 6.2 and Gemini 4 Neon (both CORRECT WITH
+  FIXES). All fixes are applied; the reports and our responses are in `reviews/`. There is no Lean formalisation.
 - **Computer-certified part:** the Jensen–Shannon counterexample (§6), by exact rationals and interval
   arithmetic. The χ² counterexample is a closed-form computation.
 - **Literature searched** (27 November 2026): Gül arXiv:2606.10977 (read in full) and arXiv:2602.08174 and
